@@ -102,6 +102,105 @@ int inserirDadosInicioLista(descritor *desc, dados d){
     return 1;
 }
 
+int inserirDadosMeioLista(descritor *desc, int pos, dados d){
+    Elem* novo;
+    novo = (Elem*)malloc(sizeof(Elem));
+
+    novo->cadastro=d;
+    novo->prox = NULL;
+    novo->ant = NULL;
+
+    Elem* auxPos;
+    auxPos = (Elem*)malloc(sizeof(Elem));
+
+    if(desc->tamanho == 0)
+    {
+        desc->inicio = novo;
+        desc->fim = novo;
+        (desc->tamanho)++;
+    }
+    else{
+        if(pos == 0)
+        {
+        inserirDadosInicioLista(desc, d);
+    }
+        if(pos = desc->tamanho){
+            inserirDadosLista(desc, d);
+        }
+        else{
+            
+        }
+}   
+    
+
+
+}
+
+dados removerLista(descritor* desc){
+    Elem* elementoremovido;
+
+    dados d;
+    strcpy_s(d.marca, "");
+    strcpy_s(d.modelo, "");
+    d.anoFabricacao = -1;
+    strcpy_s(d.cor, "");
+    d.chassi = -1;
+
+    if(desc-> tamanho == 0){
+        return d;
+    }
+
+    //Guarda o elemento removido
+    elementoremovido = desc->inicio;
+    d = elementoremovido->cadastro;
+    desc->inicio = elementoremovido->prox;
+    free(elementoremovido);
+    (desc->tamanho)--;
+
+    if(desc->tamanho == 0){
+        desc->inicio=NULL;
+        desc->fim=NULL;
+    }
+    else{
+        desc->inicio->ant = NULL;
+    }
+
+    return d;
+    
+}
+
+dados removerFimLista(descritor* desc){
+    Elem* elementoremovido;
+
+    dados d;
+    strcpy_s(d.marca, "");
+    strcpy_s(d.modelo, "");
+    d.anoFabricacao = -1;
+    strcpy_s(d.cor, "");
+    d.chassi = -1;
+
+    if(desc-> tamanho == 0){
+        return d;
+    }
+
+    elementoremovido = desc->fim;
+    d = elementoremovido->cadastro;
+    desc->fim = elementoremovido->ant;
+    free(elementoremovido);
+    (desc->tamanho)--;
+
+    if(desc->tamanho == 0){
+        desc->inicio=NULL;
+        desc->fim=NULL;
+    }
+    else{
+        desc->fim->prox = NULL;
+    }
+
+    return d;
+    
+}
+
 int listarLista(descritor* f){
     Elem* pos;
     int cont = 0;
